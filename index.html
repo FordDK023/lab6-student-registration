@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 6</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        body{
+            font-family: 'Kanit', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100">
+
+   
+    <div class="sticky top-0 bg-white border-b">
+        <div class="max-w-4xl mx-auto flex justify-between items-center p-4">
+            <h1 class="text-blue-600 text-lg font-medium">Student Registration</h1>
+
+            <button class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                ลงทะเบียน
+            </button>
+        </div>
+    </div>
+
+    
+    <div class="p-5">
+
+        
+        <div id="box" class="max-w-md mx-auto bg-white rounded shadow p-6 mt-5">
+
+            <h2 class="text-xl font-medium mb-5 text-gray-700">
+                แบบฟอร์มลงทะเบียนนักศึกษา
+            </h2>
+
+            <form id="form" class="space-y-4">
+
+                <div>
+                    <label class="block mb-1 text-sm text-gray-600">
+                        ชื่อ - นามสกุล
+                    </label>
+
+                    <input type="text" required
+                    class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+
+                    <div>
+                        <label class="block mb-1 text-sm text-gray-600">
+                            รหัสนักศึกษา
+                        </label>
+
+                        <input type="text" required
+                        class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block mb-1 text-sm text-gray-600">
+                            คณะ / สาขา
+                        </label>
+
+                        <input type="text" required
+                        class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                    </div>
+
+                </div>
+
+
+                <div>
+                    <label class="block mb-1 text-sm text-gray-600">
+                        อีเมล Email
+                    </label>
+
+                    <input type="email" required
+                    class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none">
+                </div>
+
+
+                <div>
+                    <label class="block mb-1 text-sm text-gray-600">
+                        ข้อมูลเพิ่มเติม
+                    </label>
+
+                    <textarea rows="3"
+                    class="w-full border rounded-lg p-2 focus:ring-2 focus:ring-blue-500 outline-none"
+                    placeholder="ระบุข้อมูลอื่น ๆ"></textarea>
+                </div>
+
+
+                <button type="submit"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg">
+                    บันทึกข้อมูล
+                </button>
+
+            </form>
+        </div>
+
+
+      
+        <div id="result"
+        class="hidden max-w-md mx-auto bg-white rounded shadow p-6 mt-10 text-center">
+
+            <h2 class="text-green-600 text-xl font-medium mb-2">
+                ลงทะเบียนสำเร็จ
+            </h2>
+
+            <p class="text-gray-600">
+                ระบบบันทึกข้อมูลเรียบร้อยแล้ว
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        let form = document.getElementById("form");
+        let box = document.getElementById("box");
+        let result = document.getElementById("result");
+
+        form.addEventListener("submit", function(e){
+
+            e.preventDefault();
+
+            box.style.display = "none";
+
+            result.classList.remove("hidden");
+
+        });
+
+    </script>
+
+</body>
+</html>
